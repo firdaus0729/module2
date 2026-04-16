@@ -17,6 +17,8 @@ Standalone processing server for:
 3. Start:
    - `npm run build:web`
    - `npm run start`
+4. If upgrading from old schema:
+   - `npm run migrate:schema`
 
 Default URL: `http://localhost:4100`
 
