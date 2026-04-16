@@ -157,22 +157,22 @@ function App() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 p-6 text-slate-100 md:p-8">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <header className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-6 shadow-2xl backdrop-blur">
+    <main className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 p-3 text-slate-100 sm:p-5 md:p-8">
+      <div className="mx-auto max-w-7xl space-y-4 sm:space-y-6">
+        <header className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-4 shadow-2xl backdrop-blur sm:p-6">
           <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">NewzNow Module 2 Dashboard</h1>
-          <p className="mt-2 text-slate-400">Elegant control panel for stories, pipeline status, and clip presets.</p>
-          <div className="mt-4 flex flex-col gap-3 md:flex-row">
+          <p className="mt-2 text-sm text-slate-400 sm:text-base">Elegant control panel for stories, pipeline status, and clip presets.</p>
+          <div className="mt-4 flex flex-col gap-3 lg:flex-row">
             <textarea
-              className="min-h-24 w-full rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-sm outline-none ring-indigo-500/70 placeholder:text-slate-500 focus:ring-2"
+              className="min-h-24 w-full rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-sm outline-none ring-indigo-500/70 placeholder:text-slate-500 focus:ring-2 lg:min-h-28"
               placeholder="Paste Module 1 JWT token"
               value={token}
               onChange={(e) => setToken(e.target.value)}
             />
-            <div className="flex gap-2 md:flex-col">
-              <button onClick={saveToken} className="rounded-xl bg-indigo-600 px-4 py-2 font-medium hover:bg-indigo-500">Save token</button>
-              <button onClick={loadStories} className="rounded-xl bg-slate-700 px-4 py-2 font-medium hover:bg-slate-600">Load stories</button>
-              <button onClick={loadPresets} className="rounded-xl bg-slate-700 px-4 py-2 font-medium hover:bg-slate-600">Load presets</button>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:w-48 lg:grid-cols-1">
+              <button onClick={saveToken} className="w-full rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium hover:bg-indigo-500 sm:text-base">Save token</button>
+              <button onClick={loadStories} className="w-full rounded-xl bg-slate-700 px-4 py-2 text-sm font-medium hover:bg-slate-600 sm:text-base">Load stories</button>
+              <button onClick={loadPresets} className="w-full rounded-xl bg-slate-700 px-4 py-2 text-sm font-medium hover:bg-slate-600 sm:text-base">Load presets</button>
             </div>
           </div>
           {error && <p className="mt-3 rounded-lg border border-rose-500/50 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{error}</p>}
@@ -180,7 +180,7 @@ function App() {
         </header>
 
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-5">
+          <div className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-4 sm:p-5">
             <h2 className="mb-3 text-xl font-semibold">Stories</h2>
             <div className="space-y-2">
               {stories.length === 0 && <p className="text-sm text-slate-400">No stories loaded yet.</p>}
@@ -190,23 +190,23 @@ function App() {
                   onClick={() => loadStoryDetail(s.story_uuid || s.id)}
                   className="w-full rounded-xl border border-slate-700 bg-slate-950/60 p-3 text-left transition hover:border-indigo-500/60 hover:bg-slate-900"
                 >
-                  <p className="font-medium">{s.title}</p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    {s.status} | clips {s.clip_count} | pending jobs {s.pending_jobs} | {new Date(s.created_at).toLocaleString()}
+                  <p className="break-words font-medium">{s.title}</p>
+                  <p className="mt-1 break-words text-xs leading-relaxed text-slate-400">
+                    {s.status} • clips {s.clip_count} • pending jobs {s.pending_jobs} • {new Date(s.created_at).toLocaleString()}
                   </p>
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-5">
+          <div className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-4 sm:p-5">
             <h2 className="mb-3 text-xl font-semibold">Story Detail</h2>
             {!detail ? (
               <p className="text-sm text-slate-400">Select a story to view jobs, clips, and transcript details.</p>
             ) : (
               <div className="space-y-4 text-sm">
                 <div className="rounded-xl bg-slate-950/60 p-3">
-                  <p className="font-medium">{detail.story.title}</p>
+                  <p className="break-words font-medium">{detail.story.title}</p>
                   <p className="text-slate-400">Status: {detail.story.status}</p>
                 </div>
                 <div>
@@ -219,19 +219,19 @@ function App() {
                     ))}
                   </div>
                 </div>
-                <p className="text-slate-400">
-                  Clips: {detail.clips.length} | Transcript segments: {detail.transcript_segments.length}
+                <p className="break-words text-slate-400">
+                  Clips: {detail.clips.length} • Transcript segments: {detail.transcript_segments.length}
                 </p>
               </div>
             )}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-5">
+        <section className="rounded-2xl border border-slate-800/80 bg-slate-900/70 p-4 sm:p-5">
           <h2 className="mb-3 text-xl font-semibold">Clip Presets</h2>
           <div className="mb-4 rounded-xl border border-slate-700/80 bg-slate-950/50 p-3">
             <p className="mb-3 text-sm text-slate-300">Create or upsert preset</p>
-            <div className="grid gap-2 md:grid-cols-5">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5">
               <input
                 className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500/70"
                 placeholder="preset_key"
@@ -268,7 +268,7 @@ function App() {
             <button
               onClick={createOrUpsertPreset}
               disabled={savingPreset}
-              className="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-3 w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {savingPreset ? 'Saving...' : 'Save preset'}
             </button>
@@ -277,8 +277,8 @@ function App() {
             {presets.length === 0 && <p className="text-sm text-slate-400">Load presets to manage clip policy.</p>}
             {presets.map((p) => (
               <div key={p.id} className="rounded-xl border border-slate-700 bg-slate-950/50 p-3">
-                <p className="font-medium">{p.display_name}</p>
-                <p className="mb-2 text-xs text-slate-400">{p.preset_key}</p>
+                <p className="break-words font-medium">{p.display_name}</p>
+                <p className="mb-2 break-all text-xs text-slate-400">{p.preset_key}</p>
                 <div className="grid gap-2">
                   <input
                     className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500/70"
@@ -288,7 +288,7 @@ function App() {
                       if (val && val !== p.display_name) patchPreset(p.id, { display_name: val });
                     }}
                   />
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <input
                       className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500/70"
                       defaultValue={p.aspect_ratio}
@@ -317,16 +317,16 @@ function App() {
                     />
                   </div>
                 </div>
-                <div className="mt-3 flex items-center gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => patchPreset(p.id, { enabled: !p.enabled })}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium ${p.enabled ? 'bg-emerald-700/60 text-emerald-200 hover:bg-emerald-700' : 'bg-slate-700 text-slate-200 hover:bg-slate-600'}`}
+                    className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-medium sm:flex-none ${p.enabled ? 'bg-emerald-700/60 text-emerald-200 hover:bg-emerald-700' : 'bg-slate-700 text-slate-200 hover:bg-slate-600'}`}
                   >
                     {p.enabled ? 'Disable' : 'Enable'}
                   </button>
                   <button
                     onClick={() => deletePreset(p.id)}
-                    className="rounded-lg bg-rose-700/70 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-700"
+                    className="flex-1 rounded-lg bg-rose-700/70 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-700 sm:flex-none"
                   >
                     Delete
                   </button>

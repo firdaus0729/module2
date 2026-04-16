@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   @apply bg-slate-950 text-slate-100 antialiased;
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
 }
